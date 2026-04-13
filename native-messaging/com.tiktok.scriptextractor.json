@@ -1,0 +1,9 @@
+{
+  "name": "com.tiktok.scriptextractor",
+  "description": "TT Script Extractor Native Messaging Host",
+  "path": "C:\\Users\\Miftah Ramdhani\\OneDrive\\Dokumen\\PROGRAMMING\\Auto script Tiktok\\native-messaging\\run_host.bat",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://bfiliahcbcgpdckgepdckijcmeppgjmj/"
+  ]
+}

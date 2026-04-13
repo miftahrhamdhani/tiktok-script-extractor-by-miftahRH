@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Tiktok Script extractor by miftahRH",
+  "version": "1.0.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlRn2LpQrCdYATBnfh+BRFFvUlri9bw2yqzTh+Im/TwCMfDbKQWjVa78gegyNBr1EdR9PRaYC9ittjbRTog7jj0OcRNg9o6WjPSbO35YlJoS4sK4eDTf5MzLUf7vD/FKq9k1C0XVm+ARCWbTc+99AX67x7sOmx9rC2Cv47SeOZMrwCqbrqmQYNSpSFPPJIWu1HyGthNx5R3omrhqQ6atzh9ug+Hwh52zeSN7iE6kRmImzupmQ3UGThzbtFi6IhaNctigffpCc4RXMzriar0qqiFwoZfoO7p4WAoH+OfXmKgwESpf9pHjsjQv7RDp4OTleqnXKH5qERl4gusjr8wHSKwIDAQAB",
+  "description": "Extract, play, download (no watermark), and auto-transcribe TikTok videos.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting",
+    "storage",
+    "nativeMessaging",
+    "downloads",
+    "alarms",
+    "windows",
+    "cookies"
+  ],
+  "host_permissions": [
+    "https://www.tiktok.com/*",
+    "https://*.tiktok.com/*",
+    "http://localhost:7860/*",
+    "https://www.tikwm.com/*"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Tiktok Script extractor by miftahRH"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.tiktok.com/*"],
+      "js": ["content/content.js"],
+      "css": [],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

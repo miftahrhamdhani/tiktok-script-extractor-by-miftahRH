@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiktok Script extractor by miftahRH</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header id="app-header">
+    <div class="header-left">
+      <div class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M9 3v12.5a3.5 3.5 0 1 1-2-3.16V3h6.5a3.5 3.5 0 0 0 3.5 3.5V10a7 7 0 0 1-3.5-.93V12.5a3.5 3.5 0 0 1-7 0V3H9z" fill="url(#logoGrad)"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="24" y2="24">
+              <stop stop-color="#00d4ff"/>
+              <stop offset="1" stop-color="#7b2ff7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h1 class="app-title" style="font-size: 13px;">Tiktok Script extractor by miftahRH</h1>
+    </div>
+    <button id="btn-settings" class="icon-btn" title="Settings">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Smart Button -->
+  <div id="smart-button-container">
+    <button id="smart-button" class="smart-btn state-yellow" data-state="install">
+      <div class="smart-btn-icon">
+        <svg id="icon-install" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <svg id="icon-start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon hidden">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        <svg id="icon-running" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon hidden">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <div class="smart-btn-text">
+        <span class="btn-label">Install Resources</span>
+        <span class="btn-sub">Python, FFmpeg, Whisper not detected</span>
+      </div>
+    </button>
+
+    <!-- Progress Bar (shown during install) -->
+    <div id="install-progress" class="hidden">
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-log" id="progress-log">
+        <div class="log-line pending">⬜ Checking system...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content (locked/unlocked based on server state) -->
+  <div id="main-content" class="locked">
+
+    <!-- URL Input Section -->
+    <div id="url-input-section">
+      <div class="url-input-wrapper">
+        <div class="url-input-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+        </div>
+        <input type="text" id="tiktok-url-input" class="url-input" placeholder="Paste TikTok link here..." autocomplete="off" spellcheck="false">
+        <button id="btn-load-url" class="load-url-btn" title="Load Video">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Video Preview Area -->
+    <div id="phone-player-container">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <video id="video-player" playsinline controls></video>
+          <div id="video-placeholder" class="video-placeholder">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+            <p>Paste link TikTok di atas</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div id="action-buttons">
+      <button id="btn-mp4" class="action-btn btn-mp4" title="Download MP4 Video">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+        </svg>
+        <span>MP4</span>
+      </button>
+      <button id="btn-mp3" class="action-btn btn-mp3" title="Download MP3 Audio">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+        </svg>
+        <span>MP3</span>
+      </button>
+      <button id="btn-script" class="action-btn btn-script" title="Auto Transcript">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        <span>Script</span>
+      </button>
+    </div>
+
+    <!-- No Watermark Toggle -->
+    <div id="watermark-toggle-row">
+      <span class="toggle-label">🚫 No Watermark</span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="toggle-watermark" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <!-- Transcript Area -->
+    <div id="transcript-section">
+      <div class="transcript-header">
+        <h3>Auto Transcript</h3>
+        <div class="lang-badge" id="lang-badge">🌐 Auto</div>
+      </div>
+      <div class="transcript-body" id="transcript-body">
+        <p class="transcript-placeholder">Transcript akan muncul di sini setelah klik "Script"...</p>
+      </div>
+      <div class="transcript-actions">
+        <button id="btn-copy" class="small-btn" title="Copy to clipboard">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          Copy
+        </button>
+        <button id="btn-export" class="small-btn" title="Export as TXT">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Export TXT
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Download Modal -->
+  <div id="download-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Download MP4 Video</h3>
+        <button id="modal-close" class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-field">
+          <label>📁 Save to:</label>
+          <div class="folder-input-group">
+            <input type="text" id="input-folder" class="folder-input" value="C:\Downloads\TikTok\" readonly>
+            <button id="btn-browse" class="browse-btn">Browse</button>
+          </div>
+        </div>
+        <div class="modal-field">
+          <label>✏️ Nama File:</label>
+          <div class="filename-input-group">
+            <input type="text" id="input-filename" class="filename-input" placeholder="tiktok_video (default)" autocomplete="off">
+            <span id="filename-ext" class="filename-ext">.mp4</span>
+          </div>
+          <small style="color:var(--text-muted);font-size:10px;margin-top:3px;display:block">Kosongkan untuk nama otomatis</small>
+        </div>
+        <div class="modal-field">
+          <label>🚫 No Watermark</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="modal-watermark" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <button id="btn-download-confirm" class="download-confirm-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download Sekarang
+        </button>
+      </div>
+      <!-- Download Progress -->
+      <div id="download-progress-area" class="hidden">
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="download-progress-fill"></div>
+        </div>
+        <p class="download-status" id="download-status">Downloading...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lock Overlay -->
+  <div id="lock-overlay" class="lock-overlay">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5">
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </svg>
+    <p>Start the server to unlock</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
